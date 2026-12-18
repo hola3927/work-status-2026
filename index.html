@@ -443,3 +443,394 @@
                 <td>
                   별이네 업무협의 (12/24)
                   <span class="small-muted">공공플랜 / 12시 예약</span>
+                </td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="budget" value="90,000"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="0"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="90,000"></td>
+                <td class="num" data-out="curBal">90,000</td>
+                <td class="num" data-out="expBal">0</td>
+                <td class="top-align">
+                  돌솥밥(계란·생선·된장 포함) 60,000원 + 두루치기 대(3개) 30,000원 → 24일 결제 후 지출요청
+                </td>
+              </tr>
+              <tr data-row="biz3">
+                <td>
+                  잔액 소진용 다과비
+                  <span class="small-muted">품의 20,000원 예정</span>
+                </td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="budget" value="15,930"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="0"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="0"></td>
+                <td class="num" data-out="curBal">15,930</td>
+                <td class="num" data-out="expBal">15,930</td>
+                <td class="top-align">
+                  품의만 20,000원으로 여유 있게 상신. 23~24일 업추비 최종 잔액 확인 후 남는 금액만큼만 집행(없으면 미집행)
+                </td>
+              </tr>
+
+              <!-- 강사비 -->
+              <tr data-row="lec1">
+                <td rowspan="2"><strong>강사비</strong></td>
+                <td>컨설팅수당 (12/10)</td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="budget" value="0"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="0"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="0"></td>
+                <td class="num" data-out="curBal">0</td>
+                <td class="num" data-out="expBal">0</td>
+                <td class="top-align">신동성 선생님 서류 수령 후 지출요청</td>
+              </tr>
+              <tr data-row="lec2">
+                <td>강사비 (12/23)</td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="budget" value="0"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="0"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="0"></td>
+                <td class="num" data-out="curBal">0</td>
+                <td class="num" data-out="expBal">0</td>
+                <td class="top-align">23일 수업 종료 후 지출요청 예정</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" style="text-align:center;">합 계</td>
+                <td class="num" id="totBudget">0</td>
+                <td class="num" id="totSpent">0</td>
+                <td class="num" id="totPlanned">0</td>
+                <td class="num" id="totCurBal">0</td>
+                <td class="num" id="totExpBal">0</td>
+                <td style="font-weight:500; font-size:12px; color:#475569;">입력값 변경 시 전체 합계 및 하단 연동 잔액 자동 갱신</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- 실시간 연동 요약 카드 -->
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-title">
+              <span>재료비 + 일반수용비 연동 잔액</span>
+              <span class="badge badge-blue">자동 연동</span>
+            </div>
+            <div class="summary-row">
+              <span>재료비(12/23) 총 예상 집행액 (기집행+추가)</span>
+              <span id="sumMatTotal">180,000원</span>
+            </div>
+            <div class="summary-row">
+              <span>↳ 일반수용비에서 충당할 금액 (125,680원 초과분)</span>
+              <span id="sumMatFromGen">54,320원</span>
+            </div>
+            <div class="summary-row">
+              <span>12월 운영물품 실 가용액 (734,030원 - 충당분)</span>
+              <span id="sumGenAvail">679,710원</span>
+            </div>
+            <div class="summary-row highlight">
+              <span>운영물품 집행·예상 후 일반수용비 최종 잔액</span>
+              <span id="sumGenFinal" class="bal-pos">679,710원</span>
+            </div>
+          </div>
+
+          <div class="summary-card amber">
+            <div class="summary-title">
+              <span>업무추진비 통합 잔액 (총 예산 195,930원)</span>
+              <span class="badge badge-amber">다과비 산출</span>
+            </div>
+            <div class="summary-row">
+              <span>업추비 기집행 합계</span>
+              <span id="sumBizSpent">24,240원</span>
+            </div>
+            <div class="summary-row">
+              <span>업추비 추가 예상 합계</span>
+              <span id="sumBizPlanned">155,000원</span>
+            </div>
+            <div class="summary-row">
+              <span>현재 업추비 잔액 (기집행 차감)</span>
+              <span id="sumBizCur">171,690원</span>
+            </div>
+            <div class="summary-row highlight">
+              <span>최종 업추비 잔액 (다과비 추가 집행 가능액)</span>
+              <span id="sumBizFinal" class="bal-pos">16,690원</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 보험 가입 -->
+      <section>
+        <h2>3. 보험 가입 추진 절차</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 75px;">단계</th>
+                <th style="width: 130px;">일정</th>
+                <th>추진 내용</th>
+                <th style="width: 170px;">담당 / 확인</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align:center;">1단계</td>
+                <td>12. 21.(월)</td>
+                <td>청약서, 견적서 수령</td>
+                <td>오종현 팀장님</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;">2단계</td>
+                <td>12. 22.(화)</td>
+                <td>남부메이커교육체험센터에서 보고 및 내부 기안 상신</td>
+                <td>부장님, 원장님 보고</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;">3단계</td>
+                <td>기안 완결 후</td>
+                <td>완결 서류 직인 날인 요청</td>
+                <td>이한솔 또는 김리경 주임님</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;">4단계</td>
+                <td>12. 30.(수)</td>
+                <td>종무식에서 직인 완료 원본 수령</td>
+                <td>직접 수령</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. 정산 관련 -->
+      <section>
+        <h2>4. 용역 및 업체 정산 현황</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">
+              가빈
+              <span class="badge badge-green">기안만 남음</span>
+            </div>
+            <ul>
+              <li>완수서 수령 완료</li>
+              <li><strong>남은 절차:</strong> 기안 상신</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              공공플랜 (공플)
+              <span class="badge badge-amber">서류 대기</span>
+            </div>
+            <ul>
+              <li>일반용역완수정산서류 세트: <strong>12.23.(수) 16:00까지</strong> 수령</li>
+              <li>12월 정산 서류 추가 수령 필요</li>
+              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → 지급</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              버스 (부산 / 동백)
+              <span class="badge badge-red">동백 미완료</span>
+            </div>
+            <ul>
+              <li>12월까지 월별 버스 서류 (부산 O / <strong>동백 X</strong>)</li>
+              <li>보험료 정산 (부산 O / <strong>동백 X</strong>)</li>
+              <li>완수정산서류 세트: 동백 완료 후 작성·송부 예정</li>
+              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → <strong>[11+12월 대금 - 보험료 정산금액]</strong> 지급</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 기타 -->
+      <section>
+        <h2>5. 기타</h2>
+        <ul class="etc-list" id="etcList">
+          <li>
+            <input type="checkbox" id="etc1" data-etc="etc1">
+            <span><strong>공공플랜 교육운영 종료 시 소프트웨어 계정 양도받기:</strong> 제미나이(Gemini), 캡컷(CapCut), 젠스파크(Genspark) 아이디 및 비밀번호 수령</span>
+          </li>
+          <li>
+            <input type="checkbox" id="etc2" data-etc="etc2">
+            <span><strong>집진기 필터 교체</strong></span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'haeundae_maker_dec2026_status_v2';
+    const BASE_MAT_BUDGET = 125680;
+    const BASE_GEN_TOTAL = 734030;
+    const BASE_BIZ_TOTAL = 195930;
+
+    const DEFAULT_DATA = {
+      rows: {
+        mat:  { budget: 180000, spent: 60180, planned: 119820 },
+        gen:  { budget: 679710, spent: 0,     planned: 0 },
+        biz1: { budget: 90000,  spent: 24240, planned: 65000 },
+        biz2: { budget: 90000,  spent: 0,     planned: 90000 },
+        biz3: { budget: 15930,  spent: 0,     planned: 0 },
+        lec1: { budget: 0,      spent: 0,     planned: 0 },
+        lec2: { budget: 0,      spent: 0,     planned: 0 }
+      },
+      etc: { etc1: false, etc2: false }
+    };
+
+    function parseNum(str) {
+      const cleaned = String(str || '').replace(/[^0-9-]/g, '');
+      const n = parseInt(cleaned, 10);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString('ko-KR');
+    }
+
+    function applyBalClass(el, val) {
+      el.classList.remove('bal-pos', 'bal-zero', 'bal-neg');
+      if (val < 0) el.classList.add('bal-neg');
+      else if (val === 0) el.classList.add('bal-zero');
+      else el.classList.add('bal-pos');
+    }
+
+    function readRowsFromDOM() {
+      const data = {};
+      document.querySelectorAll('#budgetTable tbody tr[data-row]').forEach(tr => {
+        const key = tr.dataset.row;
+        data[key] = {
+          budget:  parseNum(tr.querySelector('[data-field="budget"]').value),
+          spent:   parseNum(tr.querySelector('[data-field="spent"]').value),
+          planned: parseNum(tr.querySelector('[data-field="planned"]').value)
+        };
+      });
+      return data;
+    }
+
+    function saveState() {
+      const etc = {};
+      document.querySelectorAll('#etcList input[type="checkbox"]').forEach(cb => {
+        etc[cb.dataset.etc] = cb.checked;
+      });
+      const payload = { rows: readRowsFromDOM(), etc };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      let state = DEFAULT_DATA;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = JSON.parse(raw);
+      } catch (e) {}
+
+      document.querySelectorAll('#budgetTable tbody tr[data-row]').forEach(tr => {
+        const key = tr.dataset.row;
+        const r = (state.rows && state.rows[key]) ? state.rows[key] : DEFAULT_DATA.rows[key];
+        tr.querySelector('[data-field="budget"]').value = fmt(r.budget);
+        tr.querySelector('[data-field="spent"]').value = fmt(r.spent);
+        tr.querySelector('[data-field="planned"]').value = fmt(r.planned);
+      });
+
+      document.querySelectorAll('#etcList input[type="checkbox"]').forEach(cb => {
+        const checked = state.etc ? Boolean(state.etc[cb.dataset.etc]) : false;
+        cb.checked = checked;
+        cb.closest('li').classList.toggle('done', checked);
+      });
+    }
+
+    function recalc() {
+      const rows = readRowsFromDOM();
+      let totBudget = 0, totSpent = 0, totPlanned = 0, totCurBal = 0, totExpBal = 0;
+
+      document.querySelectorAll('#budgetTable tbody tr[data-row]').forEach(tr => {
+        const key = tr.dataset.row;
+        const { budget, spent, planned } = rows[key];
+        const curBal = budget - spent;
+        const expBal = budget - spent - planned;
+
+        const curEl = tr.querySelector('[data-out="curBal"]');
+        const expEl = tr.querySelector('[data-out="expBal"]');
+        curEl.textContent = fmt(curBal);
+        expEl.textContent = fmt(expBal);
+        applyBalClass(curEl, curBal);
+        applyBalClass(expEl, expBal);
+
+        totBudget += budget;
+        totSpent += spent;
+        totPlanned += planned;
+        totCurBal += curBal;
+        totExpBal += expBal;
+      });
+
+      document.getElementById('totBudget').textContent = fmt(totBudget);
+      document.getElementById('totSpent').textContent = fmt(totSpent);
+      document.getElementById('totPlanned').textContent = fmt(totPlanned);
+
+      const totCurEl = document.getElementById('totCurBal');
+      const totExpEl = document.getElementById('totExpBal');
+      totCurEl.textContent = fmt(totCurBal);
+      totExpEl.textContent = fmt(totExpBal);
+      applyBalClass(totCurEl, totCurBal);
+      applyBalClass(totExpEl, totExpBal);
+
+      // 재료비 + 일반수용비 연동 계산
+      const matTotal = rows.mat.spent + rows.mat.planned;
+      const matFromGen = Math.max(0, matTotal - BASE_MAT_BUDGET);
+      const genAvail = BASE_GEN_TOTAL - matFromGen;
+      const genFinal = genAvail - (rows.gen.spent + rows.gen.planned);
+
+      document.getElementById('sumMatTotal').textContent = fmt(matTotal) + '원';
+      document.getElementById('sumMatFromGen').textContent = fmt(matFromGen) + '원';
+      document.getElementById('sumGenAvail').textContent = fmt(genAvail) + '원';
+      const genFinalEl = document.getElementById('sumGenFinal');
+      genFinalEl.textContent = fmt(genFinal) + '원';
+      applyBalClass(genFinalEl, genFinal);
+
+      // 업무추진비 통합 계산
+      const bizSpent = rows.biz1.spent + rows.biz2.spent + rows.biz3.spent;
+      const bizPlanned = rows.biz1.planned + rows.biz2.planned + rows.biz3.planned;
+      const bizCur = BASE_BIZ_TOTAL - bizSpent;
+      const bizFinal = BASE_BIZ_TOTAL - bizSpent - bizPlanned;
+
+      document.getElementById('sumBizSpent').textContent = fmt(bizSpent) + '원';
+      document.getElementById('sumBizPlanned').textContent = fmt(bizPlanned) + '원';
+      document.getElementById('sumBizCur').textContent = fmt(bizCur) + '원';
+      const bizFinalEl = document.getElementById('sumBizFinal');
+      bizFinalEl.textContent = fmt(bizFinal) + '원';
+      applyBalClass(bizFinalEl, bizFinal);
+    }
+
+    function resetData() {
+      if (!confirm('입력한 금액과 체크 상태를 초기값으로 되돌리시겠습니까?')) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      loadState();
+      recalc();
+    }
+
+    document.querySelectorAll('.money-input').forEach(inp => {
+      inp.addEventListener('focus', () => {
+        const val = parseNum(inp.value);
+        inp.value = val === 0 ? '' : String(val);
+      });
+      inp.addEventListener('input', () => {
+        recalc();
+        saveState();
+      });
+      inp.addEventListener('blur', () => {
+        inp.value = fmt(parseNum(inp.value));
+        recalc();
+        saveState();
+      });
+    });
+
+    document.querySelectorAll('#etcList input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('li').classList.toggle('done', cb.checked);
+        saveState();
+      });
+    });
+
+    loadState();
+    recalc();
+  </script>
+</body>
+</html>
