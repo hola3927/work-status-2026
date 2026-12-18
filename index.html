@@ -391,13 +391,15 @@
                   <span class="small-muted">재료비 125,680 + 일수비 54,320</span>
                 </td>
                 <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="budget" value="180,000"></td>
-                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="60,180"></td>
-                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="119,820"></td>
-                <td class="num" data-out="curBal">119,820</td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="83,980"></td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="96,020"></td>
+                <td class="num" data-out="curBal">96,020</td>
                 <td class="num" data-out="expBal">0</td>
                 <td class="top-align">
-                  • 기집행: 생크림·상자 60,180원 (지마켓, 연구사님 댁 배송 / 블루베리 취소)<br>
-                  • 추가: 이마트24 반송제일점(딸기 등) 구입 후 23일 지출요청
+                  • 기집행(83,980원):<br>
+                    - 생크림·상자 60,180원 (12/17 지마켓, 연구사님 댁 배송)<br>
+                    - 블루베리 23,800원 (12/18 탑마트)<br>
+                  • 추가(96,020원): 이마트24 반송제일점(딸기 등) 구입 후 23일 지출요청
                 </td>
               </tr>
               <tr class="linked-group" data-row="gen">
@@ -656,14 +658,14 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'haeundae_maker_dec2026_status_v3';
+    const STORAGE_KEY = 'haeundae_maker_dec2026_status_v4';
     const BASE_MAT_BUDGET = 125680;
     const BASE_GEN_TOTAL = 734030;
     const BASE_BIZ_TOTAL = 195930;
 
     const DEFAULT_DATA = {
       rows: {
-        mat:  { budget: 180000, spent: 60180, planned: 119820 },
+        mat:  { budget: 180000, spent: 83980, planned: 96020 },
         gen:  { budget: 679710, spent: 0,     planned: 0 },
         biz1: { budget: 90000,  spent: 24240, planned: 65000 },
         biz2: { budget: 90000,  spent: 0,     planned: 90000 },
