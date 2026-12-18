@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>해운대메이커교육체험센터 12월 잔여 업무 현황</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --secondary: #475569;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --accent-red: #dc2626;
+      --accent-red-bg: #fef2f2;
+      --accent-green: #16a34a;
+      --accent-green-bg: #f0fdf4;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+    header p { font-size: 13px; color: #dbeafe; margin-top: 4px; }
+
+    .btn-print {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-print:hover { background: rgba(255,255,255,0.25); }
+
+    main { padding: 28px 32px; }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      border-left: 4px solid var(--primary);
+    }
+    .meta-bar span strong { color: var(--primary); }
+
+    section { margin-bottom: 32px; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 16px 0 8px;
+      color: #334155;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td { background-color: #fafbfc; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-green { background: var(--accent-green-bg); color: var(--accent-green); }
+    .badge-amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .badge-red { background: var(--accent-red-bg); color: var(--accent-red); }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .note {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .note strong { color: var(--text); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .card li { margin-bottom: 5px; }
+
+    @media (max-width: 768px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      main, header { padding: 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 12px; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .btn-print { display: none; }
+      header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .badge { border: 1px solid currentColor; }
+      section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>해운대메이커교육체험센터 12월 잔여 업무 현황</h1>
+        <p>작성일: 2026. 12. 18.(금) | 연구사님 공유 및 연말 마무리·인수인계 점검용</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">인쇄 / PDF 저장</button>
+    </header>
+
+    <main>
+      <div class="meta-bar">
+        <span><strong>근무 요일:</strong> 화~토 근무</span>
+        <span><strong>종료 일정:</strong> 2027. 1. 1.자 인사이동(전출)</span>
+        <span><strong>핵심 집중일:</strong> 12.22.(화) 남부 출장 · 12.23.(수) 수업/회의 · 12.30.(수) 종무식</span>
+      </div>
+
+      <!-- 1. 주요 일정 -->
+      <section>
+        <h2>1. 주요 행사 및 날짜별 핵심 일정</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 130px;">일자</th>
+              <th style="width: 150px;">구분</th>
+              <th>주요 내용 및 후속 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>12. 21.(월)</strong></td>
+              <td><span class="badge badge-amber">사전 수령</span></td>
+              <td>보험 가입 관련 오종현 팀장님께 청약서·견적서 수령 (※ 월요일 비근무일 참고)</td>
+            </tr>
+            <tr>
+              <td><strong>12. 22.(화)</strong></td>
+              <td><span class="badge badge-blue">출장 / 보고</span></td>
+              <td><strong>자문위원회 · 결과보고회</strong> (남부메이커교육체험센터 출장)<br>→ 남부에서 부장님·원장님 보험 가입 보고 및 기안 상신</td>
+            </tr>
+            <tr>
+              <td><strong>12. 23.(수)</strong></td>
+              <td><span class="badge badge-red">집중 처리일</span></td>
+              <td><strong>파견교사회의 및 제과제빵 수업</strong><br>
+                  • 공공플랜 일반용역완수정산서류 세트 수령 (16:00까지)<br>
+                  • 강사비(12/23), 재료비(이마트24), 업무협의(떡/음료) 구입 및 지출요청</td>
+            </tr>
+            <tr>
+              <td><strong>12. 24.(목)</strong></td>
+              <td><span class="badge badge-blue">업무협의</span></td>
+              <td><strong>별이네 업무협의 (공공플랜, 12:00 예약 완료)</strong> → 결제 후 지출요청<br>
+                  → 업추비 최종 잔액 확인 및 다과비 집행 여부 결정</td>
+            </tr>
+            <tr>
+              <td><strong>12. 30.(수)</strong></td>
+              <td><span class="badge badge-green">종무식</span></td>
+              <td><strong>종무식</strong> 참석 → 직인 찍힌 보험 가입 원본 서류 수령</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. 보험 가입 -->
+      <section>
+        <h2>2. 보험 가입 추진 절차</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 70px;">단계</th>
+              <th style="width: 130px;">일정</th>
+              <th>추진 내용</th>
+              <th style="width: 150px;">담당 / 확인</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1단계</td>
+              <td>12. 21.(월)</td>
+              <td>청약서, 견적서 수령</td>
+              <td>오종현 팀장님</td>
+            </tr>
+            <tr>
+              <td>2단계</td>
+              <td>12. 22.(화)</td>
+              <td>남부메이커교육체험센터에서 보고 및 내부 기안 상신</td>
+              <td>부장님, 원장님 보고</td>
+            </tr>
+            <tr>
+              <td>3단계</td>
+              <td>기안 완결 후</td>
+              <td>완결 서류 직인 날인 요청</td>
+              <td>이한솔 또는 김리경 주임님</td>
+            </tr>
+            <tr>
+              <td>4단계</td>
+              <td>12. 30.(수)</td>
+              <td>종무식에서 직인 완료 원본 수령</td>
+              <td>직접 수령</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. 정산 관련 -->
+      <section>
+        <h2>3. 용역 및 업체 정산 현황</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">
+              가빈
+              <span class="badge badge-green">기안만 남음</span>
+            </div>
+            <ul>
+              <li>완수서 수령 완료</li>
+              <li><strong>남은 절차:</strong> 기안 상신</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              공공플랜 (공플)
+              <span class="badge badge-amber">서류 대기</span>
+            </div>
+            <ul>
+              <li>일반용역완수정산서류 세트: <strong>12.23.(수) 16:00까지</strong> 수령</li>
+              <li>12월 정산 서류 추가 수령 필요</li>
+              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → 지급</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              버스 (부산 / 동백)
+              <span class="badge badge-red">동백 미완료</span>
+            </div>
+            <ul>
+              <li>12월까지 월별 버스 서류 (부산 O / <strong>동백 X</strong>)</li>
+              <li>보험료 정산 (부산 O / <strong>동백 X</strong>)</li>
+              <li>완수정산서류 세트: 동백 완료 후 작성·송부 예정</li>
+              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → <strong>[11+12월 대금 - 보험료 정산금액]</strong> 지급</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 구입 및 지출 관련 -->
+      <section>
+        <h2>4. 예산별 구입 및 지출 요청 계획</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 145px;">예산 항목</th>
+              <th style="width: 150px;">세부 내역</th>
+              <th style="width: 110px;" class="num">금액(원)</th>
+              <th>집행 현황 및 향후 계획</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong>강사비</strong></td>
+              <td>컨설팅수당 (12/10)</td>
+              <td class="num">-</td>
+              <td>신동성 선생님 서류 수령 후 지출요청</td>
+            </tr>
+            <tr>
+              <td>강사비 (12/23)</td>
+              <td class="num">-</td>
+              <td>23일 수업 종료 후 지출요청 예정</td>
+            </tr>
+            <tr>
+              <td><strong>재료비</strong><br><small>(기타일반수용비)</small></td>
+              <td>12/23 수업 재료비<br><small>• 재료비: 125,680원<br>• 일반수용비: 54,320원</small></td>
+              <td class="num">180,000</td>
+              <td>• 기집행: 생크림·상자 <strong>60,180원</strong> (지마켓, 연구사님 댁 배송 / 블루베리 취소됨)<br>
+                  • 잔액: <strong>119,820원</strong> → 이마트24 반송제일점 구입(딸기 등) 후 23일 지출요청</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><strong>업무추진비</strong><br><small>(총 잔액: 195,930원)</small></td>
+              <td>업무협의 (12/23)<br><small>10,000원 × 9명</small></td>
+              <td class="num">90,000</td>
+              <td>• 기집행: 음료 <strong>24,240원</strong> (센터 배송)<br>
+                  • 잔액: <strong>65,760원</strong> → 떡 55,000원 + 추가 약 10,000원 (최대 10,760원) 23일 구입·지출요청</td>
+            </tr>
+            <tr>
+              <td>별이네 업무협의 (12/24)<br><small>공공플랜 / 12시 예약</small></td>
+              <td class="num">90,000</td>
+              <td>돌솥밥(계란·생선·된장 포함) 60,000원 + 두루치기 대(3개) 30,000원 → 24일 결제 후 지출요청</td>
+            </tr>
+            <tr>
+              <td>잔액 소진용 다과비</td>
+              <td class="num">최대 15,930+α<br><small>(품의 20,000원)</small></td>
+              <td>품의만 20,000원으로 여유 있게 상신. 23~24일 최종 잔액 확정 후 딱 남는 만큼만 집행(잔액 없으면 미집행)</td>
+            </tr>
+            <tr>
+              <td><strong>일반수용비</strong><br><small>(잔액: 679,710원)</small></td>
+              <td>12월 운영물품</td>
+              <td class="num">734,030<br><small>(품의 금액)</small></td>
+              <td>품의만 크게 올려둠. 위 재료비 중 일반수용비(54,320원) 사용액 확정 후 최종 잔액 확인 → 구입·지출요청</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 5. 필수 인수인계 -->
+      <section>
+        <h2>5. 교육운영 종료 시 필수 인수인계 사항</h2>
+        <div class="note">
+          <strong>공공플랜 교육운영 종료 시 소프트웨어 계정 양도받기:</strong>
+          제미나이(Gemini), 캡컷(CapCut), 젠스파크(Genspark) <strong>아이디 및 비밀번호</strong> 수령 필수
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
