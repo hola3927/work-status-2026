@@ -370,7 +370,7 @@
             <thead>
               <tr>
                 <th style="width: 125px;">예산 항목</th>
-                <th style="width: 165px;">세부 내역</th>
+                <th style="width: 175px;">세부 내역</th>
                 <th style="width: 108px;">예산액(원)</th>
                 <th style="width: 108px;">집행액(원)</th>
                 <th style="width: 108px;">추가 예상액(원)</th>
@@ -471,22 +471,22 @@
               <!-- 강사비 -->
               <tr data-row="lec1">
                 <td rowspan="2"><strong>강사비</strong></td>
-                <td>컨설팅수당 (12/10)</td>
+                <td>사전심의수당(컨설팅수당)<span class="small-muted">12/10 진행분</span></td>
                 <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="budget" value="200,000"></td>
                 <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="0"></td>
-                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="0"></td>
-                <td class="num" data-out="curBal">0</td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="200,000"></td>
+                <td class="num" data-out="curBal">200,000</td>
                 <td class="num" data-out="expBal">0</td>
-                <td class="top-align">신동성 선생님 서류 수령 후 지출요청</td>
+                <td class="top-align">신동성 선생님 서류 수령 후 전액 지출요청</td>
               </tr>
               <tr data-row="lec2">
                 <td>강사비 (12/23)</td>
                 <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="budget" value="264,000"></td>
                 <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="spent" value="0"></td>
-                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="0"></td>
-                <td class="num" data-out="curBal">0</td>
+                <td class="num"><input type="text" inputmode="numeric" class="money-input" data-field="planned" value="264,000"></td>
+                <td class="num" data-out="curBal">264,000</td>
                 <td class="num" data-out="expBal">0</td>
-                <td class="top-align">23일 수업 종료 후 지출요청 예정</td>
+                <td class="top-align">23일 수업 종료 후 전액 지출요청 예정</td>
               </tr>
             </tbody>
             <tfoot>
@@ -553,9 +553,51 @@
         </div>
       </section>
 
-      <!-- 3. 보험 가입 -->
+      <!-- 3. 정산 관련 -->
       <section>
-        <h2>3. 보험 가입 추진 절차</h2>
+        <h2>3. 용역 및 업체 정산 현황</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">
+              가빈
+              <span class="badge badge-green">기안만 남음</span>
+            </div>
+            <ul>
+              <li>완수서 수령 완료</li>
+              <li><strong>남은 절차:</strong> 기안 상신</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              공공플랜 (공플)
+              <span class="badge badge-amber">서류 대기</span>
+            </div>
+            <ul>
+              <li>일반용역완수정산서류 세트: <strong>12.23.(수) 16:00까지</strong> 수령</li>
+              <li>12월 정산 서류 추가 수령 필요</li>
+              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → 지급</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              버스 (부산 / 동백)
+              <span class="badge badge-red">동백 미완료</span>
+            </div>
+            <ul>
+              <li>12월까지 월별 버스 서류 (부산 O / <strong>동백 X</strong>)</li>
+              <li>보험료 정산 (부산 O / <strong>동백 X</strong>)</li>
+              <li>완수정산서류 세트: 동백 완료 후 작성·송부 예정</li>
+              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → <strong>[11+12월 대금 - 보험료 정산금액]</strong> 지급</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 보험 가입 -->
+      <section>
+        <h2>4. 보험 가입 추진 절차</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -596,48 +638,6 @@
         </div>
       </section>
 
-      <!-- 4. 정산 관련 -->
-      <section>
-        <h2>4. 용역 및 업체 정산 현황</h2>
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-title">
-              가빈
-              <span class="badge badge-green">기안만 남음</span>
-            </div>
-            <ul>
-              <li>완수서 수령 완료</li>
-              <li><strong>남은 절차:</strong> 기안 상신</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              공공플랜 (공플)
-              <span class="badge badge-amber">서류 대기</span>
-            </div>
-            <ul>
-              <li>일반용역완수정산서류 세트: <strong>12.23.(수) 16:00까지</strong> 수령</li>
-              <li>12월 정산 서류 추가 수령 필요</li>
-              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → 지급</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              버스 (부산 / 동백)
-              <span class="badge badge-red">동백 미완료</span>
-            </div>
-            <ul>
-              <li>12월까지 월별 버스 서류 (부산 O / <strong>동백 X</strong>)</li>
-              <li>보험료 정산 (부산 O / <strong>동백 X</strong>)</li>
-              <li>완수정산서류 세트: 동백 완료 후 작성·송부 예정</li>
-              <li><strong>절차:</strong> 내부기안 → 총무부 변경계약 → <strong>[11+12월 대금 - 보험료 정산금액]</strong> 지급</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
       <!-- 5. 기타 -->
       <section>
         <h2>5. 기타</h2>
@@ -656,7 +656,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'haeundae_maker_dec2026_status_v2';
+    const STORAGE_KEY = 'haeundae_maker_dec2026_status_v3';
     const BASE_MAT_BUDGET = 125680;
     const BASE_GEN_TOTAL = 734030;
     const BASE_BIZ_TOTAL = 195930;
@@ -668,8 +668,8 @@
         biz1: { budget: 90000,  spent: 24240, planned: 65000 },
         biz2: { budget: 90000,  spent: 0,     planned: 90000 },
         biz3: { budget: 15930,  spent: 0,     planned: 0 },
-        lec1: { budget: 0,      spent: 0,     planned: 0 },
-        lec2: { budget: 0,      spent: 0,     planned: 0 }
+        lec1: { budget: 200000, spent: 0,     planned: 200000 },
+        lec2: { budget: 264000, spent: 0,     planned: 264000 }
       },
       etc: { etc1: false, etc2: false }
     };
